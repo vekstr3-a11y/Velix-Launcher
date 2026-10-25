@@ -179,14 +179,14 @@ QString LaunchOptionsDialog::trLoc(const QString& key)
         return QStringLiteral("Server IP / Address");
     }
     if (key == "minestrator_api_key_label") {
-        if (lang == "uk") return QString::fromUtf8("MineStrator API-ключ (panel.minestrator.com):");
-        if (lang == "ru") return QString::fromUtf8("MineStrator API-ключ (panel.minestrator.com):");
-        return QStringLiteral("MineStrator API Key (panel.minestrator.com):");
+        if (lang == "uk") return QString::fromUtf8("MineStrator API-ключ (Compte → Clés API):");
+        if (lang == "ru") return QString::fromUtf8("MineStrator API-ключ (Compte → Clés API):");
+        return QStringLiteral("MineStrator API Key (Account → API Keys):");
     }
     if (key == "minestrator_server_id_label") {
-        if (lang == "uk") return QString::fromUtf8("MineStrator Server ID:");
-        if (lang == "ru") return QString::fromUtf8("MineStrator Server ID:");
-        return QStringLiteral("MineStrator Server ID:");
+        if (lang == "uk") return QString::fromUtf8("MineStrator Server ID (код сервера з панелі, напр. FREEZ5JRP або число з URL):");
+        if (lang == "ru") return QString::fromUtf8("MineStrator Server ID (код сервера из панели, напр. FREEZ5JRP или число из URL):");
+        return QStringLiteral("MineStrator Server ID (server code, e.g. FREEZ5JRP or URL id):");
     }
     if (key == "back") {
         if (lang == "uk") return QString::fromUtf8("Назад");
