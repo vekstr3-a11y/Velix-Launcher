@@ -40,7 +40,6 @@ jobs:
       - name: Install & Package
         run: |
           cmake --install build
-          windeployqt install/VelixLauncher.exe --no-translations --no-system-d3d-compiler --no-opengl-sw
           Compress-Archive -Path install/* -DestinationPath Velix-Launcher-0.1-beta-windows.zip
 
       - name: Upload Artifact
