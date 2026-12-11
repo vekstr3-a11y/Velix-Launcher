@@ -1,0 +1,60 @@
+name: Build Windows (0.1 Beta)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install Qt 6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.7.2'
+          modules: 'qt5compat qtnetworkauth qtimageformats'
+
+      - name: Configure CMake
+        run: |
+          cmake -B build -G Ninja `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_INSTALL_PREFIX=install
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Install & Package
+        run: |
+          cmake --install build
+          windeployqt install/VelixLauncher.exe --no-translations --no-system-d3d-compiler --no-opengl-sw
+          Compress-Archive -Path install/* -DestinationPath Velix-Launcher-0.1-beta-windows.zip
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Velix-Launcher-0.1-beta-windows
+          path: Velix-Launcher-0.1-beta-windows.zip
+
+      - name: Create Release (v0.1-beta)
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1-beta
+          name: Velix Launcher 0.1 (Beta)
+          prerelease: true
+          files: Velix-Launcher-0.1-beta-windows.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
