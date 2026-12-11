@@ -24,7 +24,7 @@ jobs:
       - name: Install Qt 6
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.7.2'
+          version: '6.8.1'
           modules: 'qt5compat qtnetworkauth qtimageformats'
 
       - name: Configure CMake
