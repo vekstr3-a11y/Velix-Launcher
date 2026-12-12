@@ -32,7 +32,7 @@ MineStratorAPI::MineStratorAPI(const QString& apiKey, const QString& serverId, Q
     , m_network(new QNetworkAccessManager(this))
     , m_pollTimer(new QTimer(this))
 {
-    m_network->setTransferTimeout(10000);  // 10 секунд timeout
+    m_network->setTransferTimeout(10000);  // 10 СЃРµРєСѓРЅРґ timeout
 
     connect(m_pollTimer, &QTimer::timeout, this, &MineStratorAPI::checkServerStatus);
 }
@@ -52,8 +52,8 @@ QNetworkRequest MineStratorAPI::makeRequest(const QString& path) const
     QNetworkRequest request;
     request.setUrl(QUrl(QString("%1%2").arg(QString::fromLatin1(API_BASE), path)));
 
-    // Авторизація: Bearer токен (офіційний метод MineStrator API)
-    // API-ключ НІКОЛИ не логується
+    // РђРІС‚РѕСЂРёР·Р°С†С–СЏ: Bearer С‚РѕРєРµРЅ (РѕС„С–С†С–Р№РЅРёР№ РјРµС‚РѕРґ MineStrator API)
+    // API-РєР»СЋС‡ РќР†РљРћР›Р РЅРµ Р»РѕРіСѓС”С‚СЊСЃСЏ
     request.setRawHeader("Authorization", QByteArray("Bearer ") + m_apiKey.toUtf8());
     request.setRawHeader("Content-Type", "application/json");
     request.setRawHeader("Accept", "application/json");
@@ -64,25 +64,26 @@ QNetworkRequest MineStratorAPI::makeRequest(const QString& path) const
 void MineStratorAPI::startServer()
 {
     if (!hasCredentials()) {
-        qCWarning(logMinestrator) << "startServer: немає облікових даних (API-ключ або ID сервера порожні)";
-        emit startServerFinished(false, tr("Введіть API-ключ та ID сервера в налаштуваннях."));
+        qCWarning(logMinestrator) << "startServer: РЅРµРјР°С” РѕР±Р»С–РєРѕРІРёС… РґР°РЅРёС… (API-РєР»СЋС‡ Р°Р±Рѕ ID СЃРµСЂРІРµСЂР° РїРѕСЂРѕР¶РЅС–)";
+        emit startServerFinished(false, tr("Р’РІРµРґС–С‚СЊ API-РєР»СЋС‡ С‚Р° ID СЃРµСЂРІРµСЂР° РІ РЅР°Р»Р°С€С‚СѓРІР°РЅРЅСЏС…."));
         return;
     }
 
-    // Захист від подвійного натискання
+    // Р—Р°С…РёСЃС‚ РІС–Рґ РїРѕРґРІС–Р№РЅРѕРіРѕ РЅР°С‚РёСЃРєР°РЅРЅСЏ
     if (m_startInProgress) {
-        qCDebug(logMinestrator) << "startServer: запит вже виконується, ігноруємо";
+        qCDebug(logMinestrator) << "startServer: Р·Р°РїРёС‚ РІР¶Рµ РІРёРєРѕРЅСѓС”С‚СЊСЃСЏ, С–РіРЅРѕСЂСѓС”РјРѕ";
         return;
     }
     m_startInProgress = true;
 
-    // Офіційний endpoint MineStrator: PUT /server/{id}/poweraction
+    // РћС„С–С†С–Р№РЅРёР№ endpoint MineStrator: PUT /server/{id}/poweraction
     // Body: {"poweraction": "start"}
-    // Джерело: офіційна документація mine.sttr.io
+    // Р”Р¶РµСЂРµР»Рѕ: РѕС„С–С†С–Р№РЅР° РґРѕРєСѓРјРµРЅС‚Р°С†С–СЏ mine.sttr.io
     const QString path = QString("/server/%1/poweraction").arg(m_serverId);
     QNetworkRequest request = makeRequest(path);
 
     const QByteArray body = R"({"poweraction":"start"})";
+    qCWarning(logMinestrator) << "startServer: sending PUT" << request.url().toString();
 
     QNetworkReply* reply = m_network->put(request, body);
     reply->setParent(this);
@@ -95,9 +96,10 @@ void MineStratorAPI::startServer()
         const QNetworkReply::NetworkError error = reply->error();
 
         const QByteArray responseBody = reply->readAll();
-        // HTTP 200 або 204 — успіх для MineStrator poweraction
+        qCWarning(logMinestrator) << "startServer: HTTP" << statusCode << "error:" << error << "body:" << responseBody;
+        // HTTP 200 Р°Р±Рѕ 204 вЂ” СѓСЃРїС–С… РґР»СЏ MineStrator poweraction
         if (statusCode == 200 || statusCode == 204) {
-            qCDebug(logMinestrator) << "startServer: команда запуску надіслана успішно";
+            qCDebug(logMinestrator) << "startServer: РєРѕРјР°РЅРґР° Р·Р°РїСѓСЃРєСѓ РЅР°РґС–СЃР»Р°РЅР° СѓСЃРїС–С€РЅРѕ";
             emit startServerFinished(true, QString());
             return;
         }
@@ -121,22 +123,22 @@ void MineStratorAPI::startServer()
         }
 
         if (error != QNetworkReply::NoError && statusCode == 0) {
-            qCWarning(logMinestrator) << "startServer: мережева помилка:" << error;
+            qCWarning(logMinestrator) << "startServer: РјРµСЂРµР¶РµРІР° РїРѕРјРёР»РєР°:" << error;
             emit startServerFinished(false,
-                tr("Помилка з'єднання з мережею (код %1). Перевірте інтернет.").arg(error));
+                tr("РџРѕРјРёР»РєР° Р·'С”РґРЅР°РЅРЅСЏ Р· РјРµСЂРµР¶РµСЋ (РєРѕРґ %1). РџРµСЂРµРІС–СЂС‚Рµ С–РЅС‚РµСЂРЅРµС‚.").arg(error));
             return;
         }
 
         if (statusCode == 401) {
-            emit startServerFinished(false, tr("HTTP 401 Unauthorized: Невірний API-ключ або ключ заблоковано."));
+            emit startServerFinished(false, tr("HTTP 401 Unauthorized: РќРµРІС–СЂРЅРёР№ API-РєР»СЋС‡ Р°Р±Рѕ РєР»СЋС‡ Р·Р°Р±Р»РѕРєРѕРІР°РЅРѕ."));
         } else if (statusCode == 403) {
-            emit startServerFinished(false, tr("HTTP 403 Forbidden: У ключа немає дозволу poweraction_start. %1").arg(errorDetail));
+            emit startServerFinished(false, tr("HTTP 403 Forbidden: РЈ РєР»СЋС‡Р° РЅРµРјР°С” РґРѕР·РІРѕР»Сѓ poweraction_start. %1").arg(errorDetail));
         } else if (statusCode == 404) {
-            emit startServerFinished(false, tr("HTTP 404 Not Found: Сервер '%1' не знайдено в MineStrator. %2").arg(m_serverId, errorDetail));
+            emit startServerFinished(false, tr("HTTP 404 Not Found: РЎРµСЂРІРµСЂ '%1' РЅРµ Р·РЅР°Р№РґРµРЅРѕ РІ MineStrator. %2").arg(m_serverId, errorDetail));
         } else if (statusCode == 400 || statusCode == 422) {
-            emit startServerFinished(false, tr("HTTP %1: %2").arg(QString::number(statusCode), errorDetail.isEmpty() ? tr("Сервер уже запускається або неправильний запит.") : errorDetail));
+            emit startServerFinished(false, tr("HTTP %1: %2").arg(QString::number(statusCode), errorDetail.isEmpty() ? tr("РЎРµСЂРІРµСЂ СѓР¶Рµ Р·Р°РїСѓСЃРєР°С”С‚СЊСЃСЏ Р°Р±Рѕ РЅРµРїСЂР°РІРёР»СЊРЅРёР№ Р·Р°РїРёС‚.") : errorDetail));
         } else {
-            emit startServerFinished(false, tr("HTTP %1: %2").arg(QString::number(statusCode), errorDetail.isEmpty() ? tr("Помилка MineStrator API") : errorDetail));
+            emit startServerFinished(false, tr("HTTP %1: %2").arg(QString::number(statusCode), errorDetail.isEmpty() ? tr("РџРѕРјРёР»РєР° MineStrator API") : errorDetail));
         }
     });
 }
@@ -144,18 +146,18 @@ void MineStratorAPI::startServer()
 void MineStratorAPI::checkServerStatus()
 {
     if (!hasCredentials()) {
-        emit serverStatusChecked(ServerState::Error, tr("Введіть API-ключ та ID сервера в налаштуваннях."));
+        emit serverStatusChecked(ServerState::Error, tr("Р’РІРµРґС–С‚СЊ API-РєР»СЋС‡ С‚Р° ID СЃРµСЂРІРµСЂР° РІ РЅР°Р»Р°С€С‚СѓРІР°РЅРЅСЏС…."));
         return;
     }
 
-    // Захист від паралельних запитів статусу
+    // Р—Р°С…РёСЃС‚ РІС–Рґ РїР°СЂР°Р»РµР»СЊРЅРёС… Р·Р°РїРёС‚С–РІ СЃС‚Р°С‚СѓСЃСѓ
     if (m_statusInProgress) {
         return;
     }
     m_statusInProgress = true;
 
-    // Офіційний endpoint MineStrator: GET /server/{id}/live
-    // Відповідь: JSON з полем data.state ("online", "offline", тощо)
+    // РћС„С–С†С–Р№РЅРёР№ endpoint MineStrator: GET /server/{id}/live
+    // Р’С–РґРїРѕРІС–РґСЊ: JSON Р· РїРѕР»РµРј data.state ("online", "offline", С‚РѕС‰Рѕ)
     const QString path = QString("/server/%1/live").arg(m_serverId);
     QNetworkRequest request = makeRequest(path);
 
@@ -170,18 +172,18 @@ void MineStratorAPI::checkServerStatus()
         const QNetworkReply::NetworkError error = reply->error();
 
         if (error != QNetworkReply::NoError) {
-            qCWarning(logMinestrator) << "checkServerStatus: мережева помилка:" << error;
-            emit serverStatusChecked(ServerState::Error, tr("Помилка з'єднання з MineStrator API."));
+            qCWarning(logMinestrator) << "checkServerStatus: РјРµСЂРµР¶РµРІР° РїРѕРјРёР»РєР°:" << error;
+            emit serverStatusChecked(ServerState::Error, tr("РџРѕРјРёР»РєР° Р·'С”РґРЅР°РЅРЅСЏ Р· MineStrator API."));
             return;
         }
 
         if (statusCode == 401 || statusCode == 403) {
-            emit serverStatusChecked(ServerState::Error, tr("Невірний API-ключ або недостатньо прав."));
+            emit serverStatusChecked(ServerState::Error, tr("РќРµРІС–СЂРЅРёР№ API-РєР»СЋС‡ Р°Р±Рѕ РЅРµРґРѕСЃС‚Р°С‚РЅСЊРѕ РїСЂР°РІ."));
             return;
         }
 
         if (statusCode == 404) {
-            emit serverStatusChecked(ServerState::Error, tr("Сервер із таким ID не знайдений."));
+            emit serverStatusChecked(ServerState::Error, tr("РЎРµСЂРІРµСЂ С–Р· С‚Р°РєРёРј ID РЅРµ Р·РЅР°Р№РґРµРЅРёР№."));
             return;
         }
 
@@ -189,14 +191,14 @@ void MineStratorAPI::checkServerStatus()
         const QJsonDocument doc = QJsonDocument::fromJson(responseData);
 
         if (doc.isNull() || !doc.isObject()) {
-            qCWarning(logMinestrator) << "checkServerStatus: невалідна JSON відповідь";
-            emit serverStatusChecked(ServerState::Error, tr("Невалідна відповідь від MineStrator API."));
+            qCWarning(logMinestrator) << "checkServerStatus: РЅРµРІР°Р»С–РґРЅР° JSON РІС–РґРїРѕРІС–РґСЊ";
+            emit serverStatusChecked(ServerState::Error, tr("РќРµРІР°Р»С–РґРЅР° РІС–РґРїРѕРІС–РґСЊ РІС–Рґ MineStrator API."));
             return;
         }
 
-        // Офіційна структура відповіді MineStrator /server/{id}/live або /server/{id}/live/light:
+        // РћС„С–С†С–Р№РЅР° СЃС‚СЂСѓРєС‚СѓСЂР° РІС–РґРїРѕРІС–РґС– MineStrator /server/{id}/live Р°Р±Рѕ /server/{id}/live/light:
         // { "data": { "state": "running" | "online" | "offline" ... } }
-        // або { "data": { "server": { "state": "running" ... } } }
+        // Р°Р±Рѕ { "data": { "server": { "state": "running" ... } } }
         const QJsonObject root = doc.object();
         const QJsonObject data = root.value("data").toObject();
         QString state;
@@ -206,7 +208,7 @@ void MineStratorAPI::checkServerStatus()
             state = data.value("state").toString().toLower();
         }
 
-        qCDebug(logMinestrator) << "checkServerStatus: стан сервера:" << state;
+        qCDebug(logMinestrator) << "checkServerStatus: СЃС‚Р°РЅ СЃРµСЂРІРµСЂР°:" << state;
 
         ServerState serverState = ServerState::Unknown;
         if (state == "online" || state == "running") {
@@ -228,7 +230,7 @@ void MineStratorAPI::startStatusPolling(int intervalMs)
     if (m_pollTimer->isActive())
         m_pollTimer->stop();
     m_pollTimer->start(intervalMs);
-    // Виконуємо першу перевірку одразу
+    // Р’РёРєРѕРЅСѓС”РјРѕ РїРµСЂС€Сѓ РїРµСЂРµРІС–СЂРєСѓ РѕРґСЂР°Р·Сѓ
     checkServerStatus();
 }
 
@@ -242,11 +244,11 @@ void MineStratorAPI::stopStatusPolling()
 QString MineStratorAPI::stateToString(ServerState state)
 {
     switch (state) {
-        case ServerState::Online:   return tr("Сервер онлайн");
-        case ServerState::Offline:  return tr("Сервер офлайн");
-        case ServerState::Starting: return tr("Сервер запускається...");
-        case ServerState::Error:    return tr("Помилка перевірки статусу");
-        case ServerState::Unknown:  return tr("Статус невідомий");
-        default:                    return tr("Статус невідомий");
+        case ServerState::Online:   return tr("РЎРµСЂРІРµСЂ РѕРЅР»Р°Р№РЅ");
+        case ServerState::Offline:  return tr("РЎРµСЂРІРµСЂ РѕС„Р»Р°Р№РЅ");
+        case ServerState::Starting: return tr("РЎРµСЂРІРµСЂ Р·Р°РїСѓСЃРєР°С”С‚СЊСЃСЏ...");
+        case ServerState::Error:    return tr("РџРѕРјРёР»РєР° РїРµСЂРµРІС–СЂРєРё СЃС‚Р°С‚СѓСЃСѓ");
+        case ServerState::Unknown:  return tr("РЎС‚Р°С‚СѓСЃ РЅРµРІС–РґРѕРјРёР№");
+        default:                    return tr("РЎС‚Р°С‚СѓСЃ РЅРµРІС–РґРѕРјРёР№");
     }
 }
