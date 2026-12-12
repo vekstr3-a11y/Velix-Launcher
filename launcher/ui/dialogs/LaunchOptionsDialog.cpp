@@ -355,7 +355,7 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     apiGroupLayout->addWidget(makeLabel(QStringLiteral("РҐРѕСЃС‚РёРЅРі / РџР°РЅРµР»СЊ:"), "subtitle", apiGroup));
     m_hostingProvider = new QComboBox(apiGroup);
     m_hostingProvider->addItem(QStringLiteral("MineStrator"), QStringLiteral("minestrator"));
-    m_hostingProvider->addItem(QStringLiteral("Pterodactyl"), QStringLiteral("pterodactyl"));
+    m_hostingProvider->addItem(QStringLiteral("FalixNodes (Pterodactyl)"), QStringLiteral("pterodactyl"));
     QString savedProvider = QStringLiteral("minestrator");
     QString savedPanelUrl;
     if (APPLICATION && APPLICATION->settings()) {
@@ -367,9 +367,9 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     }
     apiGroupLayout->addWidget(m_hostingProvider);
 
-    auto* panelUrlLabel = makeLabel(QStringLiteral("URL РїР°РЅРµР»С– Pterodactyl:"), "subtitle", apiGroup);
-    m_panelUrl = new QLineEdit(savedPanelUrl, apiGroup);
-    m_panelUrl->setPlaceholderText(QStringLiteral("https://panel.example.com"));
+    auto* panelUrlLabel = makeLabel(QStringLiteral("URL РїР°РЅРµР»С– (РґР»СЏ FalixNodes вЂ” https://panel.falixnodes.net):"), "subtitle", apiGroup);
+    m_panelUrl = new QLineEdit(savedPanelUrl.isEmpty() ? QStringLiteral("https://panel.falixnodes.net") : savedPanelUrl, apiGroup);
+    m_panelUrl->setPlaceholderText(QStringLiteral("https://panel.falixnodes.net"));
     apiGroupLayout->addWidget(panelUrlLabel);
     apiGroupLayout->addWidget(m_panelUrl);
 
