@@ -151,6 +151,8 @@ set(NET_SOURCES
     PineconeNetworkCheck.h
     minestrator/MinestratorAPI.cpp
     minestrator/MinestratorAPI.h
+    minestrator/PterodactylAPI.cpp
+    minestrator/PterodactylAPI.h
     net/flame/FetchFlameAPIKey.cpp
     net/flame/FetchFlameAPIKey.h
 )
