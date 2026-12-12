@@ -25,16 +25,17 @@ class QLabel;
 class QLineEdit;
 class QPushButton;
 class QStackedWidget;
+class QComboBox;
 
 /**
- * LaunchOptionsDialog - діалог вибору режиму запуску Velix Launcher
+ * LaunchOptionsDialog - РґС–Р°Р»РѕРі РІРёР±РѕСЂСѓ СЂРµР¶РёРјСѓ Р·Р°РїСѓСЃРєСѓ Velix Launcher
  *
- * Три режими:
- *   1. ЗАПУСК СВОГО СЕРВЕРА  — запускає MineStrator сервер + Minecraft паралельно
- *   2. ЗАПУСТИТИ MINECRAFT    — тільки Minecraft, без сервера
- *   3. ЗАЙТИ НА СЕРВЕР       — Minecraft + автопідключення до довільного IP
+ * РўСЂРё СЂРµР¶РёРјРё:
+ *   1. Р—РђРџРЈРЎРљ РЎР’РћР“Рћ РЎР•Р Р’Р•Р Рђ  вЂ” Р·Р°РїСѓСЃРєР°С” MineStrator СЃРµСЂРІРµСЂ + Minecraft РїР°СЂР°Р»РµР»СЊРЅРѕ
+ *   2. Р—РђРџРЈРЎРўРРўР MINECRAFT    вЂ” С‚С–Р»СЊРєРё Minecraft, Р±РµР· СЃРµСЂРІРµСЂР°
+ *   3. Р—РђР™РўР РќРђ РЎР•Р Р’Р•Р        вЂ” Minecraft + Р°РІС‚РѕРїС–РґРєР»СЋС‡РµРЅРЅСЏ РґРѕ РґРѕРІС–Р»СЊРЅРѕРіРѕ IP
  *
- * Підтримує теми оформлення та мультимовний переклад (uk, en, ru, de, pl тощо).
+ * РџС–РґС‚СЂРёРјСѓС” С‚РµРјРё РѕС„РѕСЂРјР»РµРЅРЅСЏ С‚Р° РјСѓР»СЊС‚РёРјРѕРІРЅРёР№ РїРµСЂРµРєР»Р°Рґ (uk, en, ru, de, pl С‚РѕС‰Рѕ).
  */
 class LaunchOptionsDialog final : public QDialog {
     Q_OBJECT
@@ -42,9 +43,9 @@ class LaunchOptionsDialog final : public QDialog {
    public:
     enum class Choice {
         None,
-        Minestrator,  ///< Запуск свого сервера MineStrator + Minecraft паралельно
-        Minecraft,    ///< Тільки запуск Minecraft
-        Server,       ///< Minecraft + автопідключення до довільного сервера
+        Minestrator,  ///< Р—Р°РїСѓСЃРє СЃРІРѕРіРѕ СЃРµСЂРІРµСЂР° MineStrator + Minecraft РїР°СЂР°Р»РµР»СЊРЅРѕ
+        Minecraft,    ///< РўС–Р»СЊРєРё Р·Р°РїСѓСЃРє Minecraft
+        Server,       ///< Minecraft + Р°РІС‚РѕРїС–РґРєР»СЋС‡РµРЅРЅСЏ РґРѕ РґРѕРІС–Р»СЊРЅРѕРіРѕ СЃРµСЂРІРµСЂР°
     };
 
     explicit LaunchOptionsDialog(const QString& minestratorAddress,
@@ -53,7 +54,7 @@ class LaunchOptionsDialog final : public QDialog {
 
     Choice choice() const { return m_choice; }
 
-    /** Повертає адресу сервера (для Minestrator або Server режимів) */
+    /** РџРѕРІРµСЂС‚Р°С” Р°РґСЂРµСЃСѓ СЃРµСЂРІРµСЂР° (РґР»СЏ Minestrator Р°Р±Рѕ Server СЂРµР¶РёРјС–РІ) */
     QString serverAddress() const;
 
    private:
@@ -64,9 +65,11 @@ class LaunchOptionsDialog final : public QDialog {
 
     Choice m_choice = Choice::None;
     QStackedWidget* m_pages = nullptr;
-    QLineEdit* m_minestratorAddress = nullptr;   ///< Поле адреси для MineStrator
-    QLineEdit* m_minestratorApiKey = nullptr;    ///< Поле API-ключа MineStrator
-    QLineEdit* m_minestratorServerId = nullptr;  ///< Поле ID сервера MineStrator
-    QLineEdit* m_serverAddress = nullptr;        ///< Поле адреси для прямого підключення
-    QLabel* m_minestratorStatusLabel = nullptr;  ///< Лейбл статусу MineStrator сервера
+    QComboBox* m_hostingProvider = nullptr;      ///< Р’РёР±С–СЂ С…РѕСЃС‚РёРЅРіСѓ (MineStrator / Pterodactyl)
+    QLineEdit* m_panelUrl = nullptr;             ///< URL РїР°РЅРµР»С– РґР»СЏ Pterodactyl
+    QLineEdit* m_minestratorAddress = nullptr;   ///< РџРѕР»Рµ Р°РґСЂРµСЃРё РґР»СЏ MineStrator
+    QLineEdit* m_minestratorApiKey = nullptr;    ///< РџРѕР»Рµ API-РєР»СЋС‡Р° MineStrator
+    QLineEdit* m_minestratorServerId = nullptr;  ///< РџРѕР»Рµ ID СЃРµСЂРІРµСЂР° MineStrator
+    QLineEdit* m_serverAddress = nullptr;        ///< РџРѕР»Рµ Р°РґСЂРµСЃРё РґР»СЏ РїСЂСЏРјРѕРіРѕ РїС–РґРєР»СЋС‡РµРЅРЅСЏ
+    QLabel* m_minestratorStatusLabel = nullptr;  ///< Р›РµР№Р±Р» СЃС‚Р°С‚СѓСЃСѓ MineStrator СЃРµСЂРІРµСЂР°
 };
