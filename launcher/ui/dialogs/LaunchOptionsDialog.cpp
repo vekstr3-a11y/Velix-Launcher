@@ -18,6 +18,7 @@
 
 #include "LaunchOptionsDialog.h"
 
+#include <QComboBox>
 #include <QFrame>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -101,118 +102,118 @@ QString LaunchOptionsDialog::trLoc(const QString& key)
     const QString lang = getLangCode();
 
     if (key == "dialog_title") {
-        if (lang == "uk") return QString::fromUtf8("Запуск Minecraft — Velix");
-        if (lang == "ru") return QString::fromUtf8("Запуск Minecraft — Velix");
-        if (lang == "de") return QString::fromUtf8("Minecraft starten — Velix");
-        if (lang == "pl") return QString::fromUtf8("Uruchom Minecraft — Velix");
-        return QStringLiteral("Launch Minecraft — Velix");
+        if (lang == "uk") return QString::fromUtf8("Р—Р°РїСѓСЃРє Minecraft вЂ” Velix");
+        if (lang == "ru") return QString::fromUtf8("Р—Р°РїСѓСЃРє Minecraft вЂ” Velix");
+        if (lang == "de") return QString::fromUtf8("Minecraft starten вЂ” Velix");
+        if (lang == "pl") return QString::fromUtf8("Uruchom Minecraft вЂ” Velix");
+        return QStringLiteral("Launch Minecraft вЂ” Velix");
     }
     if (key == "eyebrow_velix") {
         return QStringLiteral("VELIX LAUNCHER");
     }
     if (key == "choose_title") {
-        if (lang == "uk") return QString::fromUtf8("Оберіть спосіб запуску");
-        if (lang == "ru") return QString::fromUtf8("Выберите способ запуска");
-        if (lang == "de") return QString::fromUtf8("Startmethode wählen");
-        if (lang == "pl") return QString::fromUtf8("Wybierz metodę uruchomienia");
+        if (lang == "uk") return QString::fromUtf8("РћР±РµСЂС–С‚СЊ СЃРїРѕСЃС–Р± Р·Р°РїСѓСЃРєСѓ");
+        if (lang == "ru") return QString::fromUtf8("Р’С‹Р±РµСЂРёС‚Рµ СЃРїРѕСЃРѕР± Р·Р°РїСѓСЃРєР°");
+        if (lang == "de") return QString::fromUtf8("Startmethode wГ¤hlen");
+        if (lang == "pl") return QString::fromUtf8("Wybierz metodД™ uruchomienia");
         return QStringLiteral("Choose Launch Method");
     }
     if (key == "choose_sub") {
-        if (lang == "uk") return QString::fromUtf8("Ви запускаєте вибраний профіль. Змінюється лише спосіб підключення.");
-        if (lang == "ru") return QString::fromUtf8("Вы запускаете выбранный профиль. Меняется только способ подключения.");
-        if (lang == "de") return QString::fromUtf8("Sie starten das ausgewählte Profil. Nur die Verbindung ändert sich.");
-        if (lang == "pl") return QString::fromUtf8("Uruchamiasz wybrany profil. Zmienia się tylko metoda połączenia.");
+        if (lang == "uk") return QString::fromUtf8("Р’Рё Р·Р°РїСѓСЃРєР°С”С‚Рµ РІРёР±СЂР°РЅРёР№ РїСЂРѕС„С–Р»СЊ. Р—РјС–РЅСЋС”С‚СЊСЃСЏ Р»РёС€Рµ СЃРїРѕСЃС–Р± РїС–РґРєР»СЋС‡РµРЅРЅСЏ.");
+        if (lang == "ru") return QString::fromUtf8("Р’С‹ Р·Р°РїСѓСЃРєР°РµС‚Рµ РІС‹Р±СЂР°РЅРЅС‹Р№ РїСЂРѕС„РёР»СЊ. РњРµРЅСЏРµС‚СЃСЏ С‚РѕР»СЊРєРѕ СЃРїРѕСЃРѕР± РїРѕРґРєР»СЋС‡РµРЅРёСЏ.");
+        if (lang == "de") return QString::fromUtf8("Sie starten das ausgewГ¤hlte Profil. Nur die Verbindung Г¤ndert sich.");
+        if (lang == "pl") return QString::fromUtf8("Uruchamiasz wybrany profil. Zmienia siД™ tylko metoda poЕ‚Д…czenia.");
         return QStringLiteral("You are launching the selected profile. Only the connection mode changes.");
     }
     if (key == "mode_minestrator_title") {
-        if (lang == "uk") return QString::fromUtf8("ЗАПУСК СВОГО СЕРВЕРА");
-        if (lang == "ru") return QString::fromUtf8("ЗАПУСК СВОЕГО СЕРВЕРА");
+        if (lang == "uk") return QString::fromUtf8("Р—РђРџРЈРЎРљ РЎР’РћР“Рћ РЎР•Р Р’Р•Р Рђ");
+        if (lang == "ru") return QString::fromUtf8("Р—РђРџРЈРЎРљ РЎР’РћР•Р“Рћ РЎР•Р Р’Р•Р Рђ");
         if (lang == "de") return QString::fromUtf8("EIGENEN SERVER STARTEN");
-        if (lang == "pl") return QString::fromUtf8("URUCHOM WŁASNY SERWER");
+        if (lang == "pl") return QString::fromUtf8("URUCHOM WЕЃASNY SERWER");
         return QStringLiteral("START OWN SERVER");
     }
     if (key == "mode_minestrator_desc") {
-        if (lang == "uk") return QString::fromUtf8("Запустити сервер MineStrator та Minecraft одночасно — сервер буде готовий до підключення.");
-        if (lang == "ru") return QString::fromUtf8("Запустить сервер MineStrator и Minecraft одновременно — сервер будет готов к подключению.");
+        if (lang == "uk") return QString::fromUtf8("Р—Р°РїСѓСЃС‚РёС‚Рё СЃРµСЂРІРµСЂ MineStrator С‚Р° Minecraft РѕРґРЅРѕС‡Р°СЃРЅРѕ вЂ” СЃРµСЂРІРµСЂ Р±СѓРґРµ РіРѕС‚РѕРІРёР№ РґРѕ РїС–РґРєР»СЋС‡РµРЅРЅСЏ.");
+        if (lang == "ru") return QString::fromUtf8("Р—Р°РїСѓСЃС‚РёС‚СЊ СЃРµСЂРІРµСЂ MineStrator Рё Minecraft РѕРґРЅРѕРІСЂРµРјРµРЅРЅРѕ вЂ” СЃРµСЂРІРµСЂ Р±СѓРґРµС‚ РіРѕС‚РѕРІ Рє РїРѕРґРєР»СЋС‡РµРЅРёСЋ.");
         if (lang == "de") return QString::fromUtf8("MineStrator-Server und Minecraft gleichzeitig starten.");
-        if (lang == "pl") return QString::fromUtf8("Uruchom serwer MineStrator i Minecraft jednocześnie.");
-        return QStringLiteral("Start MineStrator server and Minecraft simultaneously — ready when loaded.");
+        if (lang == "pl") return QString::fromUtf8("Uruchom serwer MineStrator i Minecraft jednoczeЕ›nie.");
+        return QStringLiteral("Start MineStrator server and Minecraft simultaneously вЂ” ready when loaded.");
     }
     if (key == "mode_minecraft_title") {
-        if (lang == "uk") return QString::fromUtf8("ЗАПУСТИТИ MINECRAFT");
-        if (lang == "ru") return QString::fromUtf8("ЗАПУСТИТЬ MINECRAFT");
+        if (lang == "uk") return QString::fromUtf8("Р—РђРџРЈРЎРўРРўР MINECRAFT");
+        if (lang == "ru") return QString::fromUtf8("Р—РђРџРЈРЎРўРРўР¬ MINECRAFT");
         if (lang == "de") return QString::fromUtf8("MINECRAFT STARTEN");
         if (lang == "pl") return QString::fromUtf8("URUCHOM MINECRAFT");
         return QStringLiteral("LAUNCH MINECRAFT");
     }
     if (key == "mode_minecraft_desc") {
-        if (lang == "uk") return QString::fromUtf8("Звичайний запуск без автоматичного підключення до сервера.");
-        if (lang == "ru") return QString::fromUtf8("Обычный запуск без автоматического подключения к серверу.");
+        if (lang == "uk") return QString::fromUtf8("Р—РІРёС‡Р°Р№РЅРёР№ Р·Р°РїСѓСЃРє Р±РµР· Р°РІС‚РѕРјР°С‚РёС‡РЅРѕРіРѕ РїС–РґРєР»СЋС‡РµРЅРЅСЏ РґРѕ СЃРµСЂРІРµСЂР°.");
+        if (lang == "ru") return QString::fromUtf8("РћР±С‹С‡РЅС‹Р№ Р·Р°РїСѓСЃРє Р±РµР· Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРіРѕ РїРѕРґРєР»СЋС‡РµРЅРёСЏ Рє СЃРµСЂРІРµСЂСѓ.");
         if (lang == "de") return QString::fromUtf8("Standardstart ohne automatisches Verbinden.");
-        if (lang == "pl") return QString::fromUtf8("Zwykłe uruchomienie bez automatycznego łączenia.");
+        if (lang == "pl") return QString::fromUtf8("ZwykЕ‚e uruchomienie bez automatycznego Е‚Д…czenia.");
         return QStringLiteral("Standard launch without automatic server connection.");
     }
     if (key == "mode_server_title") {
-        if (lang == "uk") return QString::fromUtf8("ЗАЙТИ НА СЕРВЕР");
-        if (lang == "ru") return QString::fromUtf8("ВОЙТИ НА СЕРВЕР");
+        if (lang == "uk") return QString::fromUtf8("Р—РђР™РўР РќРђ РЎР•Р Р’Р•Р ");
+        if (lang == "ru") return QString::fromUtf8("Р’РћР™РўР РќРђ РЎР•Р Р’Р•Р ");
         if (lang == "de") return QString::fromUtf8("SERVER BEITRETEN");
-        if (lang == "pl") return QString::fromUtf8("DOŁĄCZ DO SERWERA");
+        if (lang == "pl") return QString::fromUtf8("DOЕЃД„CZ DO SERWERA");
         return QStringLiteral("JOIN SERVER");
     }
     if (key == "mode_server_desc") {
-        if (lang == "uk") return QString::fromUtf8("Вкажіть будь-який домен або IP — Minecraft підключиться до нього після запуску.");
-        if (lang == "ru") return QString::fromUtf8("Укажите любой домен или IP — Minecraft подключится к нему после запуска.");
-        if (lang == "de") return QString::fromUtf8("Domain oder IP eingeben — Minecraft verbindet sich direkt.");
-        if (lang == "pl") return QString::fromUtf8("Podaj domenę lub IP — Minecraft połączy się bezpośrednio.");
-        return QStringLiteral("Specify any domain or IP — Minecraft will connect automatically.");
+        if (lang == "uk") return QString::fromUtf8("Р’РєР°Р¶С–С‚СЊ Р±СѓРґСЊ-СЏРєРёР№ РґРѕРјРµРЅ Р°Р±Рѕ IP вЂ” Minecraft РїС–РґРєР»СЋС‡РёС‚СЊСЃСЏ РґРѕ РЅСЊРѕРіРѕ РїС–СЃР»СЏ Р·Р°РїСѓСЃРєСѓ.");
+        if (lang == "ru") return QString::fromUtf8("РЈРєР°Р¶РёС‚Рµ Р»СЋР±РѕР№ РґРѕРјРµРЅ РёР»Рё IP вЂ” Minecraft РїРѕРґРєР»СЋС‡РёС‚СЃСЏ Рє РЅРµРјСѓ РїРѕСЃР»Рµ Р·Р°РїСѓСЃРєР°.");
+        if (lang == "de") return QString::fromUtf8("Domain oder IP eingeben вЂ” Minecraft verbindet sich direkt.");
+        if (lang == "pl") return QString::fromUtf8("Podaj domenД™ lub IP вЂ” Minecraft poЕ‚Д…czy siД™ bezpoЕ›rednio.");
+        return QStringLiteral("Specify any domain or IP вЂ” Minecraft will connect automatically.");
     }
     if (key == "minestrator_notice") {
-        if (lang == "uk") return QString::fromUtf8("Лаунчер надішле команду запуску вашого сервера MineStrator та одразу запустить Minecraft у паралельному режимі. Поки гра завантажується — сервер запускається у фоні.");
-        if (lang == "ru") return QString::fromUtf8("Лаунчер отправит команду запуска вашего сервера MineStrator и сразу запустит Minecraft параллельно. Пока игра загружается — сервер запускается в фоне.");
-        if (lang == "de") return QString::fromUtf8("Der Launcher startet Ihren MineStrator-Server und öffnet Minecraft sofort parallel im Hintergrund.");
-        if (lang == "pl") return QString::fromUtf8("Launcher wyśle polecenie uruchomienia serwera MineStrator i od razu odpali Minecraft.");
+        if (lang == "uk") return QString::fromUtf8("Р›Р°СѓРЅС‡РµСЂ РЅР°РґС–С€Р»Рµ РєРѕРјР°РЅРґСѓ Р·Р°РїСѓСЃРєСѓ РІР°С€РѕРіРѕ СЃРµСЂРІРµСЂР° MineStrator С‚Р° РѕРґСЂР°Р·Сѓ Р·Р°РїСѓСЃС‚РёС‚СЊ Minecraft Сѓ РїР°СЂР°Р»РµР»СЊРЅРѕРјСѓ СЂРµР¶РёРјС–. РџРѕРєРё РіСЂР° Р·Р°РІР°РЅС‚Р°Р¶СѓС”С‚СЊСЃСЏ вЂ” СЃРµСЂРІРµСЂ Р·Р°РїСѓСЃРєР°С”С‚СЊСЃСЏ Сѓ С„РѕРЅС–.");
+        if (lang == "ru") return QString::fromUtf8("Р›Р°СѓРЅС‡РµСЂ РѕС‚РїСЂР°РІРёС‚ РєРѕРјР°РЅРґСѓ Р·Р°РїСѓСЃРєР° РІР°С€РµРіРѕ СЃРµСЂРІРµСЂР° MineStrator Рё СЃСЂР°Р·Сѓ Р·Р°РїСѓСЃС‚РёС‚ Minecraft РїР°СЂР°Р»Р»РµР»СЊРЅРѕ. РџРѕРєР° РёРіСЂР° Р·Р°РіСЂСѓР¶Р°РµС‚СЃСЏ вЂ” СЃРµСЂРІРµСЂ Р·Р°РїСѓСЃРєР°РµС‚СЃСЏ РІ С„РѕРЅРµ.");
+        if (lang == "de") return QString::fromUtf8("Der Launcher startet Ihren MineStrator-Server und Г¶ffnet Minecraft sofort parallel im Hintergrund.");
+        if (lang == "pl") return QString::fromUtf8("Launcher wyЕ›le polecenie uruchomienia serwera MineStrator i od razu odpali Minecraft.");
         return QStringLiteral("The launcher triggers your MineStrator server power action and starts Minecraft simultaneously. The server boots in the background while Minecraft loads.");
     }
     if (key == "server_address_label") {
-        if (lang == "uk") return QString::fromUtf8("IP / адреса сервера");
-        if (lang == "ru") return QString::fromUtf8("IP / адрес сервера");
+        if (lang == "uk") return QString::fromUtf8("IP / Р°РґСЂРµСЃР° СЃРµСЂРІРµСЂР°");
+        if (lang == "ru") return QString::fromUtf8("IP / Р°РґСЂРµСЃ СЃРµСЂРІРµСЂР°");
         return QStringLiteral("Server IP / Address");
     }
     if (key == "minestrator_api_key_label") {
-        if (lang == "uk") return QString::fromUtf8("MineStrator API-ключ (Compte → Clés API):");
-        if (lang == "ru") return QString::fromUtf8("MineStrator API-ключ (Compte → Clés API):");
-        return QStringLiteral("MineStrator API Key (Account → API Keys):");
+        if (lang == "uk") return QString::fromUtf8("MineStrator API-РєР»СЋС‡ (Compte в†’ ClГ©s API):");
+        if (lang == "ru") return QString::fromUtf8("MineStrator API-РєР»СЋС‡ (Compte в†’ ClГ©s API):");
+        return QStringLiteral("MineStrator API Key (Account в†’ API Keys):");
     }
     if (key == "minestrator_server_id_label") {
-        if (lang == "uk") return QString::fromUtf8("MineStrator Server ID (код сервера з панелі, напр. FREEZ5JRP або число з URL):");
-        if (lang == "ru") return QString::fromUtf8("MineStrator Server ID (код сервера из панели, напр. FREEZ5JRP или число из URL):");
+        if (lang == "uk") return QString::fromUtf8("MineStrator Server ID (РєРѕРґ СЃРµСЂРІРµСЂР° Р· РїР°РЅРµР»С–, РЅР°РїСЂ. FREEZ5JRP Р°Р±Рѕ С‡РёСЃР»Рѕ Р· URL):");
+        if (lang == "ru") return QString::fromUtf8("MineStrator Server ID (РєРѕРґ СЃРµСЂРІРµСЂР° РёР· РїР°РЅРµР»Рё, РЅР°РїСЂ. FREEZ5JRP РёР»Рё С‡РёСЃР»Рѕ РёР· URL):");
         return QStringLiteral("MineStrator Server ID (server code, e.g. FREEZ5JRP or URL id):");
     }
     if (key == "back") {
-        if (lang == "uk") return QString::fromUtf8("Назад");
-        if (lang == "ru") return QString::fromUtf8("Назад");
-        if (lang == "de") return QString::fromUtf8("Zurück");
+        if (lang == "uk") return QString::fromUtf8("РќР°Р·Р°Рґ");
+        if (lang == "ru") return QString::fromUtf8("РќР°Р·Р°Рґ");
+        if (lang == "de") return QString::fromUtf8("ZurГјck");
         if (lang == "pl") return QString::fromUtf8("Wstecz");
         return QStringLiteral("Back");
     }
     if (key == "err_address") {
-        if (lang == "uk") return QString::fromUtf8("Введіть коректну адресу сервера без пробілів.");
-        if (lang == "ru") return QString::fromUtf8("Введите корректный адрес сервера без пробелов.");
+        if (lang == "uk") return QString::fromUtf8("Р’РІРµРґС–С‚СЊ РєРѕСЂРµРєС‚РЅСѓ Р°РґСЂРµСЃСѓ СЃРµСЂРІРµСЂР° Р±РµР· РїСЂРѕР±С–Р»С–РІ.");
+        if (lang == "ru") return QString::fromUtf8("Р’РІРµРґРёС‚Рµ РєРѕСЂСЂРµРєС‚РЅС‹Р№ Р°РґСЂРµСЃ СЃРµСЂРІРµСЂР° Р±РµР· РїСЂРѕР±РµР»РѕРІ.");
         return QStringLiteral("Please enter a valid server address without spaces.");
     }
     if (key == "err_credentials") {
-        if (lang == "uk") return QString::fromUtf8("Для автозапуску сервера введіть ваш MineStrator API-ключ та Server ID.");
-        if (lang == "ru") return QString::fromUtf8("Для автозапуска сервера введите ваш MineStrator API-ключ и Server ID.");
+        if (lang == "uk") return QString::fromUtf8("Р”Р»СЏ Р°РІС‚РѕР·Р°РїСѓСЃРєСѓ СЃРµСЂРІРµСЂР° РІРІРµРґС–С‚СЊ РІР°С€ MineStrator API-РєР»СЋС‡ С‚Р° Server ID.");
+        if (lang == "ru") return QString::fromUtf8("Р”Р»СЏ Р°РІС‚РѕР·Р°РїСѓСЃРєР° СЃРµСЂРІРµСЂР° РІРІРµРґРёС‚Рµ РІР°С€ MineStrator API-РєР»СЋС‡ Рё Server ID.");
         return QStringLiteral("Please enter your MineStrator API Key and Server ID to trigger server start.");
     }
     if (key == "show") {
-        if (lang == "uk") return QString::fromUtf8("Показати");
-        if (lang == "ru") return QString::fromUtf8("Показать");
+        if (lang == "uk") return QString::fromUtf8("РџРѕРєР°Р·Р°С‚Рё");
+        if (lang == "ru") return QString::fromUtf8("РџРѕРєР°Р·Р°С‚СЊ");
         return QStringLiteral("Show");
     }
     if (key == "hide") {
-        if (lang == "uk") return QString::fromUtf8("Приховати");
-        if (lang == "ru") return QString::fromUtf8("Скрыть");
+        if (lang == "uk") return QString::fromUtf8("РџСЂРёС…РѕРІР°С‚Рё");
+        if (lang == "ru") return QString::fromUtf8("РЎРєСЂС‹С‚СЊ");
         return QStringLiteral("Hide");
     }
 
@@ -229,7 +230,7 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     setMinimumWidth(540);
     setWindowFlag(Qt::WindowContextHelpButtonHint, false);
 
-    // Адаптивний стиль — використовує кольори активної теми (світлої/темної/Catppuccin тощо)
+    // РђРґР°РїС‚РёРІРЅРёР№ СЃС‚РёР»СЊ вЂ” РІРёРєРѕСЂРёСЃС‚РѕРІСѓС” РєРѕР»СЊРѕСЂРё Р°РєС‚РёРІРЅРѕС— С‚РµРјРё (СЃРІС–С‚Р»РѕС—/С‚РµРјРЅРѕС—/Catppuccin С‚РѕС‰Рѕ)
     setStyleSheet(R"(
         QWidget#launchPage {
             background: transparent;
@@ -304,7 +305,7 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     m_pages = new QStackedWidget(this);
     outerLayout->addWidget(m_pages);
 
-    // ── СТОРІНКА 0: Вибір режиму ──────────────────────────────────────────────
+    // в”Ђв”Ђ РЎРўРћР Р†РќРљРђ 0: Р’РёР±С–СЂ СЂРµР¶РёРјСѓ в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
     auto* chooser = makePage(this);
     auto* chooserLayout = qobject_cast<QVBoxLayout*>(chooser->layout());
     chooserLayout->addWidget(makeLabel(trLoc("eyebrow_velix"), "eyebrow", chooser));
@@ -331,24 +332,54 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     chooserLayout->addStretch();
     m_pages->addWidget(chooser);  // index 0
 
-    // ── СТОРІНКА 1: MineStrator (запуск свого сервера) ───────────────────────
+    // в”Ђв”Ђ РЎРўРћР Р†РќРљРђ 1: MineStrator (Р·Р°РїСѓСЃРє СЃРІРѕРіРѕ СЃРµСЂРІРµСЂР°) в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
     auto* minestratorPage = makePage(this);
     auto* minestratorLayout = qobject_cast<QVBoxLayout*>(minestratorPage->layout());
     minestratorLayout->addWidget(makeLabel(QStringLiteral("MINESTRATOR API"), "eyebrow", minestratorPage));
     minestratorLayout->addWidget(makeLabel(trLoc("mode_minestrator_title"), "title", minestratorPage));
     minestratorLayout->addWidget(makeLabel(trLoc("minestrator_notice"), "notice", minestratorPage));
 
-    // Поле адреси сервера
+    // РџРѕР»Рµ Р°РґСЂРµСЃРё СЃРµСЂРІРµСЂР°
     minestratorLayout->addWidget(makeLabel(trLoc("server_address_label"), "subtitle", minestratorPage));
     m_minestratorAddress = new QLineEdit(minestratorAddress, minestratorPage);
     m_minestratorAddress->setPlaceholderText(QStringLiteral("example.minestrator.com"));
     minestratorLayout->addWidget(m_minestratorAddress);
 
-    // Секція налаштувань API (Server ID та API Key)
+    // РЎРµРєС†С–СЏ РЅР°Р»Р°С€С‚СѓРІР°РЅСЊ API (Server ID С‚Р° API Key)
     auto* apiGroup = new QGroupBox(QStringLiteral("MineStrator Credentials"), minestratorPage);
     auto* apiGroupLayout = new QVBoxLayout(apiGroup);
     apiGroupLayout->setContentsMargins(12, 12, 12, 12);
     apiGroupLayout->setSpacing(8);
+
+    // Hosting provider selector
+    apiGroupLayout->addWidget(makeLabel(QStringLiteral("РҐРѕСЃС‚РёРЅРі / РџР°РЅРµР»СЊ:"), "subtitle", apiGroup));
+    m_hostingProvider = new QComboBox(apiGroup);
+    m_hostingProvider->addItem(QStringLiteral("MineStrator"), QStringLiteral("minestrator"));
+    m_hostingProvider->addItem(QStringLiteral("Pterodactyl"), QStringLiteral("pterodactyl"));
+    QString savedProvider = QStringLiteral("minestrator");
+    QString savedPanelUrl;
+    if (APPLICATION && APPLICATION->settings()) {
+        savedProvider = APPLICATION->settings()->get("HostingProvider").toString();
+        savedPanelUrl = APPLICATION->settings()->get("PterodactylPanelUrl").toString();
+    }
+    if (savedProvider == QStringLiteral("pterodactyl")) {
+        m_hostingProvider->setCurrentIndex(1);
+    }
+    apiGroupLayout->addWidget(m_hostingProvider);
+
+    auto* panelUrlLabel = makeLabel(QStringLiteral("URL РїР°РЅРµР»С– Pterodactyl:"), "subtitle", apiGroup);
+    m_panelUrl = new QLineEdit(savedPanelUrl, apiGroup);
+    m_panelUrl->setPlaceholderText(QStringLiteral("https://panel.example.com"));
+    apiGroupLayout->addWidget(panelUrlLabel);
+    apiGroupLayout->addWidget(m_panelUrl);
+
+    auto updatePanelVisibility = [this, panelUrlLabel](int idx) {
+        const bool isPtero = (m_hostingProvider->itemData(idx).toString() == QStringLiteral("pterodactyl"));
+        panelUrlLabel->setVisible(isPtero);
+        m_panelUrl->setVisible(isPtero);
+    };
+    updatePanelVisibility(m_hostingProvider->currentIndex());
+    connect(m_hostingProvider, QOverload<int>::of(&QComboBox::currentIndexChanged), this, updatePanelVisibility);
 
     // Server ID
     apiGroupLayout->addWidget(makeLabel(trLoc("minestrator_server_id_label"), "subtitle", apiGroup));
@@ -367,7 +398,7 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     auto* keyRow = new QHBoxLayout();
     m_minestratorApiKey = new QLineEdit(savedApiKey, apiGroup);
     m_minestratorApiKey->setEchoMode(QLineEdit::Password);
-    m_minestratorApiKey->setPlaceholderText(QStringLiteral("••••••••••••••••••••••••••••••••"));
+    m_minestratorApiKey->setPlaceholderText(QStringLiteral("вЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂўвЂў"));
     auto* toggleKeyBtn = new QPushButton(trLoc("show"), apiGroup);
     toggleKeyBtn->setFixedWidth(90);
     connect(toggleKeyBtn, &QPushButton::clicked, this, [this, toggleKeyBtn]() {
@@ -385,7 +416,7 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
 
     minestratorLayout->addWidget(apiGroup);
 
-    // Лейбл статусу сервера (якщо потрібно)
+    // Р›РµР№Р±Р» СЃС‚Р°С‚СѓСЃСѓ СЃРµСЂРІРµСЂР° (СЏРєС‰Рѕ РїРѕС‚СЂС–Р±РЅРѕ)
     m_minestratorStatusLabel = makeLabel(QString(), "status", minestratorPage);
     m_minestratorStatusLabel->setVisible(false);
     minestratorLayout->addWidget(m_minestratorStatusLabel);
@@ -404,7 +435,7 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     minestratorLayout->addLayout(minestratorButtons);
     m_pages->addWidget(minestratorPage);  // index 1
 
-    // ── СТОРІНКА 2: Тільки Minecraft ─────────────────────────────────────────
+    // в”Ђв”Ђ РЎРўРћР Р†РќРљРђ 2: РўС–Р»СЊРєРё Minecraft в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
     auto* minecraftPage = makePage(this);
     auto* minecraftLayout = qobject_cast<QVBoxLayout*>(minecraftPage->layout());
     minecraftLayout->addWidget(makeLabel(QStringLiteral("MINECRAFT"), "eyebrow", minecraftPage));
@@ -422,7 +453,7 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     minecraftLayout->addLayout(minecraftButtons);
     m_pages->addWidget(minecraftPage);  // index 2
 
-    // ── СТОРІНКА 3: Прямий вхід на сервер ────────────────────────────────────
+    // в”Ђв”Ђ РЎРўРћР Р†РќРљРђ 3: РџСЂСЏРјРёР№ РІС…С–Рґ РЅР° СЃРµСЂРІРµСЂ в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
     auto* serverPage = makePage(this);
     auto* serverLayout = qobject_cast<QVBoxLayout*>(serverPage->layout());
     serverLayout->addWidget(makeLabel(QStringLiteral("DIRECT JOIN"), "eyebrow", serverPage));
@@ -448,7 +479,7 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     serverLayout->addLayout(serverButtons);
     m_pages->addWidget(serverPage);  // index 3
 
-    // ── Зв'язки навігації ────────────────────────────────────────────────────
+    // в”Ђв”Ђ Р—РІ'СЏР·РєРё РЅР°РІС–РіР°С†С–С— в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
     connect(minestratorMode, &QPushButton::clicked, this, [this] { showPage(1); });
     connect(minecraftMode,   &QPushButton::clicked, this, [this] { showPage(2); });
     connect(serverMode,      &QPushButton::clicked, this, [this] { showPage(3); });
@@ -457,7 +488,7 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
     connect(minecraftBack,   &QPushButton::clicked, this, [this] { showPage(0); });
     connect(serverBack,      &QPushButton::clicked, this, [this] { showPage(0); });
 
-    // Кнопка «ЗАПУСК СВОГО СЕРВЕРА»:
+    // РљРЅРѕРїРєР° В«Р—РђРџРЈРЎРљ РЎР’РћР“Рћ РЎР•Р Р’Р•Р РђВ»:
     connect(minestratorLaunch, &QPushButton::clicked, this, [this, minestratorError] {
         minestratorError->clear();
         const QString addr = m_minestratorAddress->text().trimmed();
@@ -474,8 +505,18 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
             return;
         }
 
-        // Зберігаємо налаштування MineStrator для наступних запусків
+        const QString provider = m_hostingProvider->currentData().toString();
+        const QString panelUrl = m_panelUrl->text().trimmed();
+
+        if (provider == QStringLiteral("pterodactyl") && panelUrl.isEmpty()) {
+            minestratorError->setText(QStringLiteral("Р’РІРµРґС–С‚СЊ URL РїР°РЅРµР»С– Pterodactyl."));
+            return;
+        }
+
+        // Р—Р±РµСЂС–РіР°С”РјРѕ РЅР°Р»Р°С€С‚СѓРІР°РЅРЅСЏ С…РѕСЃС‚РёРЅРіСѓ РґР»СЏ РЅР°СЃС‚СѓРїРЅРёС… Р·Р°РїСѓСЃРєС–РІ
         if (APPLICATION && APPLICATION->settings()) {
+            APPLICATION->settings()->set("HostingProvider", provider);
+            APPLICATION->settings()->set("PterodactylPanelUrl", panelUrl);
             APPLICATION->settings()->set("MinestratorServerAddress", addr);
             APPLICATION->settings()->set("MinestratorApiKey", apiKey);
             APPLICATION->settings()->set("MinestratorServerId", srvId);
@@ -485,13 +526,13 @@ LaunchOptionsDialog::LaunchOptionsDialog(const QString& minestratorAddress,
         accept();
     });
 
-    // Кнопка «ЗАПУСТИТИ MINECRAFT»: тільки запуск, без сервера
+    // РљРЅРѕРїРєР° В«Р—РђРџРЈРЎРўРРўР MINECRAFTВ»: С‚С–Р»СЊРєРё Р·Р°РїСѓСЃРє, Р±РµР· СЃРµСЂРІРµСЂР°
     connect(minecraftLaunch, &QPushButton::clicked, this, [this] {
         m_choice = Choice::Minecraft;
         accept();
     });
 
-    // Кнопка «ЗАЙТИ НА СЕРВЕР»: Minecraft + автопідключення (без MineStrator API)
+    // РљРЅРѕРїРєР° В«Р—РђР™РўР РќРђ РЎР•Р Р’Р•Р В»: Minecraft + Р°РІС‚РѕРїС–РґРєР»СЋС‡РµРЅРЅСЏ (Р±РµР· MineStrator API)
     connect(serverLaunch, &QPushButton::clicked, this, [this, serverError] {
         serverError->clear();
         acceptAddress(Choice::Server, m_serverAddress);
