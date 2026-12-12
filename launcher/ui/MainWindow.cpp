@@ -106,6 +106,7 @@
 #include "ui/dialogs/ImportResourceDialog.h"
 #include "ui/dialogs/LaunchOptionsDialog.h"
 #include "minestrator/MinestratorAPI.h"
+#include "minestrator/PterodactylAPI.h"
 #include "ui/dialogs/NewInstanceDialog.h"
 #include "ui/dialogs/NewsDialog.h"
 #include "ui/dialogs/ProgressDialog.h"
@@ -1631,8 +1632,8 @@ void MainWindow::startInstanceFromLaunchOptions(BaseInstance* instance)
 
     const auto choice = dialog.choice();
 
-    // ── Режим 2: ЗАПУСТИТИ MINECRAFT ─────────────────────────────────────────
-    // Тільки запуск Minecraft, без MineStrator API і без сервера
+    // в”Ђв”Ђ Р РµР¶РёРј 2: Р—РђРџРЈРЎРўРРўР MINECRAFT в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
+    // РўС–Р»СЊРєРё Р·Р°РїСѓСЃРє Minecraft, Р±РµР· MineStrator API С– Р±РµР· СЃРµСЂРІРµСЂР°
     if (choice == LaunchOptionsDialog::Choice::Minecraft) {
         APPLICATION->launch(instance);
         return;
@@ -1640,77 +1641,114 @@ void MainWindow::startInstanceFromLaunchOptions(BaseInstance* instance)
 
     const QString address = dialog.serverAddress();
 
-    // ── Режим 1: ЗАПУСК СВОГО СЕРВЕРА ────────────────────────────────────────
-    // Паралельно: (A) команда запуску MineStrator API + (B) запуск Minecraft
+    // в”Ђв”Ђ Р РµР¶РёРј 1: Р—РђРџРЈРЎРљ РЎР’РћР“Рћ РЎР•Р Р’Р•Р Рђ в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
+    // РџР°СЂР°Р»РµР»СЊРЅРѕ: (A) РєРѕРјР°РЅРґР° Р·Р°РїСѓСЃРєСѓ MineStrator API + (B) Р·Р°РїСѓСЃРє Minecraft
     if (choice == LaunchOptionsDialog::Choice::Minestrator) {
         APPLICATION->settings()->set("MinestratorServerAddress", address);
 
-        // Зчитуємо API-ключ та ID сервера з налаштувань (НІКОЛИ не з коду)
+        // Р—С‡РёС‚СѓС”РјРѕ API-РєР»СЋС‡ С‚Р° ID СЃРµСЂРІРµСЂР° Р· РЅР°Р»Р°С€С‚СѓРІР°РЅСЊ (РќР†РљРћР›Р РЅРµ Р· РєРѕРґСѓ)
+        const QString provider  = APPLICATION->settings()->get("HostingProvider").toString();
+        const QString panelUrl  = APPLICATION->settings()->get("PterodactylPanelUrl").toString();
         const QString apiKey    = APPLICATION->settings()->get("MinestratorApiKey").toString();
         const QString serverId  = APPLICATION->settings()->get("MinestratorServerId").toString();
 
-        // (A) Паралельна команда запуску сервера через MineStrator API
-        // Використовуємо офіційний endpoint: PUT /server/{id}/poweraction
-        // Ця операція НЕ блокує UI і НЕ блокує запуск Minecraft
-        if (!apiKey.isEmpty() && !serverId.isEmpty()) {
-            auto* api = new MineStratorAPI(apiKey, serverId, this);
+        if (provider == QStringLiteral("pterodactyl") && !panelUrl.isEmpty() && !apiKey.isEmpty() && !serverId.isEmpty()) {
+            auto* api = new PterodactylAPI(panelUrl, apiKey, serverId, this);
+            statusBar()->showMessage(tr("Pterodactyl: РЅР°РґСЃРёР»Р°РЅРЅСЏ РєРѕРјР°РЅРґРё Р·Р°РїСѓСЃРєСѓ СЃРµСЂРІРµСЂР°..."), 5000);
 
-            statusBar()->showMessage(tr("MineStrator: надсилання команди запуску сервера..."), 5000);
-
-            // Таймер безпеки — припинити опитування через 3 хвилини
             auto* timeoutTimer = new QTimer(api);
             timeoutTimer->setSingleShot(true);
             connect(timeoutTimer, &QTimer::timeout, api, [this, api]() {
                 api->stopStatusPolling();
-                statusBar()->showMessage(tr("MineStrator: час очікування готовності сервера вичерпано."), 6000);
+                statusBar()->showMessage(tr("Pterodactyl: С‡Р°СЃ РѕС‡С–РєСѓРІР°РЅРЅСЏ РіРѕС‚РѕРІРЅРѕСЃС‚С– СЃРµСЂРІРµСЂР° РІРёС‡РµСЂРїР°РЅРѕ."), 6000);
                 api->deleteLater();
             });
 
-            // Результат відправки команди запуску
-            connect(api, &MineStratorAPI::startServerFinished, this,
+            connect(api, &PterodactylAPI::startServerFinished, this,
                 [this, api, timeoutTimer](bool success, const QString& errorMessage) {
                     if (success) {
-                        statusBar()->showMessage(tr("MineStrator: Команда запуску надіслана. Очікування готовності..."), 5000);
-                        // Починаємо циклічне опитування статусу раз на 4 секунди
+                        statusBar()->showMessage(tr("Pterodactyl: РљРѕРјР°РЅРґР° Р·Р°РїСѓСЃРєСѓ РЅР°РґС–СЃР»Р°РЅР°. РћС‡С–РєСѓРІР°РЅРЅСЏ РіРѕС‚РѕРІРЅРѕСЃС‚С–..."), 5000);
                         api->startStatusPolling(4000);
-                        timeoutTimer->start(180000);  // 3 хвилини ліміт
+                        timeoutTimer->start(180000);
                     } else {
-                        statusBar()->showMessage(tr("MineStrator помилка: %1").arg(errorMessage), 8000);
+                        statusBar()->showMessage(tr("Pterodactyl РїРѕРјРёР»РєР°: %1").arg(errorMessage), 8000);
                         api->deleteLater();
                     }
                 });
 
-            // Обробка статусу сервера під час опитування
+            connect(api, &PterodactylAPI::serverStatusChecked, this,
+                [this, api](PterodactylAPI::ServerState state, const QString& error) {
+                    if (state == PterodactylAPI::ServerState::Online) {
+                        statusBar()->showMessage(tr("Pterodactyl: РЎРµСЂРІРµСЂ РѕРЅР»Р°Р№РЅ вњ“"), 6000);
+                        api->stopStatusPolling();
+                        api->deleteLater();
+                    } else if (state == PterodactylAPI::ServerState::Starting) {
+                        statusBar()->showMessage(tr("Pterodactyl: РЎРµСЂРІРµСЂ Р·Р°РїСѓСЃРєР°С”С‚СЊСЃСЏ..."), 3000);
+                    } else if (state == PterodactylAPI::ServerState::Error && !error.isEmpty()) {
+                        statusBar()->showMessage(tr("Pterodactyl: %1").arg(error), 5000);
+                    }
+                });
+
+            api->startServer();
+        } else if (!apiKey.isEmpty() && !serverId.isEmpty()) {
+            auto* api = new MineStratorAPI(apiKey, serverId, this);
+
+            statusBar()->showMessage(tr("MineStrator: РЅР°РґСЃРёР»Р°РЅРЅСЏ РєРѕРјР°РЅРґРё Р·Р°РїСѓСЃРєСѓ СЃРµСЂРІРµСЂР°..."), 5000);
+
+            // РўР°Р№РјРµСЂ Р±РµР·РїРµРєРё вЂ” РїСЂРёРїРёРЅРёС‚Рё РѕРїРёС‚СѓРІР°РЅРЅСЏ С‡РµСЂРµР· 3 С…РІРёР»РёРЅРё
+            auto* timeoutTimer = new QTimer(api);
+            timeoutTimer->setSingleShot(true);
+            connect(timeoutTimer, &QTimer::timeout, api, [this, api]() {
+                api->stopStatusPolling();
+                statusBar()->showMessage(tr("MineStrator: С‡Р°СЃ РѕС‡С–РєСѓРІР°РЅРЅСЏ РіРѕС‚РѕРІРЅРѕСЃС‚С– СЃРµСЂРІРµСЂР° РІРёС‡РµСЂРїР°РЅРѕ."), 6000);
+                api->deleteLater();
+            });
+
+            // Р РµР·СѓР»СЊС‚Р°С‚ РІС–РґРїСЂР°РІРєРё РєРѕРјР°РЅРґРё Р·Р°РїСѓСЃРєСѓ
+            connect(api, &MineStratorAPI::startServerFinished, this,
+                [this, api, timeoutTimer](bool success, const QString& errorMessage) {
+                    if (success) {
+                        statusBar()->showMessage(tr("MineStrator: РљРѕРјР°РЅРґР° Р·Р°РїСѓСЃРєСѓ РЅР°РґС–СЃР»Р°РЅР°. РћС‡С–РєСѓРІР°РЅРЅСЏ РіРѕС‚РѕРІРЅРѕСЃС‚С–..."), 5000);
+                        // РџРѕС‡РёРЅР°С”РјРѕ С†РёРєР»С–С‡РЅРµ РѕРїРёС‚СѓРІР°РЅРЅСЏ СЃС‚Р°С‚СѓСЃСѓ СЂР°Р· РЅР° 4 СЃРµРєСѓРЅРґРё
+                        api->startStatusPolling(4000);
+                        timeoutTimer->start(180000);  // 3 С…РІРёР»РёРЅРё Р»С–РјС–С‚
+                    } else {
+                        statusBar()->showMessage(tr("MineStrator РїРѕРјРёР»РєР°: %1").arg(errorMessage), 8000);
+                        api->deleteLater();
+                    }
+                });
+
+            // РћР±СЂРѕР±РєР° СЃС‚Р°С‚СѓСЃСѓ СЃРµСЂРІРµСЂР° РїС–Рґ С‡Р°СЃ РѕРїРёС‚СѓРІР°РЅРЅСЏ
             connect(api, &MineStratorAPI::serverStatusChecked, this,
                 [this, api, timeoutTimer](MineStratorAPI::ServerState state, const QString& error) {
                     if (state == MineStratorAPI::ServerState::Online) {
-                        statusBar()->showMessage(tr("MineStrator: Сервер онлайн ✓"), 6000);
+                        statusBar()->showMessage(tr("MineStrator: РЎРµСЂРІРµСЂ РѕРЅР»Р°Р№РЅ вњ“"), 6000);
                         api->stopStatusPolling();
                         api->deleteLater();
                     } else if (state == MineStratorAPI::ServerState::Starting) {
-                        statusBar()->showMessage(tr("MineStrator: Сервер запускається..."), 3000);
+                        statusBar()->showMessage(tr("MineStrator: РЎРµСЂРІРµСЂ Р·Р°РїСѓСЃРєР°С”С‚СЊСЃСЏ..."), 3000);
                     } else if (state == MineStratorAPI::ServerState::Error && !error.isEmpty()) {
                         statusBar()->showMessage(tr("MineStrator: %1").arg(error), 5000);
                     }
                 });
 
-            // ВАЖЛИВО: Відправляємо команду запуску сервера ОДРАЗУ (0 секунд)!
+            // Р’РђР–Р›РР’Рћ: Р’С–РґРїСЂР°РІР»СЏС”РјРѕ РєРѕРјР°РЅРґСѓ Р·Р°РїСѓСЃРєСѓ СЃРµСЂРІРµСЂР° РћР”Р РђР—РЈ (0 СЃРµРєСѓРЅРґ)!
             api->startServer();
         } else {
-            // Немає облікових даних — показуємо підказку
+            // РќРµРјР°С” РѕР±Р»С–РєРѕРІРёС… РґР°РЅРёС… вЂ” РїРѕРєР°Р·СѓС”РјРѕ РїС–РґРєР°Р·РєСѓ
             statusBar()->showMessage(
-                tr("MineStrator API: введіть API-ключ та ID сервера в налаштуваннях Velix Launcher."), 8000);
+                tr("MineStrator API: РІРІРµРґС–С‚СЊ API-РєР»СЋС‡ С‚Р° ID СЃРµСЂРІРµСЂР° РІ РЅР°Р»Р°С€С‚СѓРІР°РЅРЅСЏС… Velix Launcher."), 8000);
         }
 
-        // (B) Запускаємо Minecraft ОДРАЗУ, незалежно від результату API
-        // Minecraft запускається паралельно із запитом до MineStrator
+        // (B) Р—Р°РїСѓСЃРєР°С”РјРѕ Minecraft РћР”Р РђР—РЈ, РЅРµР·Р°Р»РµР¶РЅРѕ РІС–Рґ СЂРµР·СѓР»СЊС‚Р°С‚Сѓ API
+        // Minecraft Р·Р°РїСѓСЃРєР°С”С‚СЊСЃСЏ РїР°СЂР°Р»РµР»СЊРЅРѕ С–Р· Р·Р°РїРёС‚РѕРј РґРѕ MineStrator
         APPLICATION->launch(instance, LaunchMode::Normal,
                             std::make_shared<MinecraftTarget>(MinecraftTarget::parse(address, false)));
         return;
     }
 
-    // ── Режим 3: ЗАЙТИ НА СЕРВЕР ─────────────────────────────────────────────
-    // Minecraft + автопідключення до довільного IP (MineStrator API не використовується)
+    // в”Ђв”Ђ Р РµР¶РёРј 3: Р—РђР™РўР РќРђ РЎР•Р Р’Р•Р  в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
+    // Minecraft + Р°РІС‚РѕРїС–РґРєР»СЋС‡РµРЅРЅСЏ РґРѕ РґРѕРІС–Р»СЊРЅРѕРіРѕ IP (MineStrator API РЅРµ РІРёРєРѕСЂРёСЃС‚РѕРІСѓС”С‚СЊСЃСЏ)
     if (choice == LaunchOptionsDialog::Choice::Server) {
         APPLICATION->settings()->set("DirectJoinServerAddress", address);
         APPLICATION->launch(instance, LaunchMode::Normal,
